@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>KN BARBER</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#111;color:#fff;
+ font-family:Arial,sans-serif;
+}
+header{
+ text-align:center;padding:35px 15px;
+ background:#191919;border-bottom:1px solid #b89445;
+}
+.logo{font-size:45px;font-weight:900;color:#d5b15b}
+header p{color:#bbb}
+nav{
+ display:flex;justify-content:center;gap:22px;
+ padding:15px;flex-wrap:wrap;
+}
+a{color:#d5b15b;text-decoration:none}
+main{max-width:750px;margin:auto;padding:20px}
+h2{color:#d5b15b}
+.card{
+ background:#202020;padding:20px;
+ border:1px solid #393939;border-radius:12px;
+ margin-bottom:18px;
+}
+input,select{
+ width:100%;padding:13px;margin:8px 0 15px;
+ background:#303030;color:white;
+ border:1px solid #555;border-radius:7px;
+}
+button{
+ width:100%;padding:14px;
+ background:#d5b15b;color:#111;
+ border:0;border-radius:7px;
+ font-weight:bold;font-size:16px;
+ cursor:pointer;
+}
+.service{padding:12px;border-bottom:1px solid #444}
+.points{font-size:25px;color:#d5b15b}
+footer{text-align:center;padding:25px;color:#aaa}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">KN</div>
+ <h1>KN BARBER</h1>
+ <p>أناقتك تبدأ من هنا</p>
+</header>
+
+<nav>
+ <a href="#home">الرئيسية</a>
+ <a href="#services">الخدمات</a>
+ <a href="#booking">الحجز</a>
+ <a href="#rewards">النقاط</a>
+</nav>
+
+<main>
+<section id="home" class="card">
+ <h2>مرحباً بك في KN BARBER</h2>
+ <p>احجز موعد حلاقتك بسهولة واستفد من نقاط الولاء والمكافآت.</p>
+</section>
+
+<section id="services" class="card">
+ <h2>خدماتنا</h2>
+ <div class="service">حلاقة الشعر</div>
+ <div class="service">حلاقة اللحية</div>
+ <div class="service">الشعر واللحية</div>
+ <div class="service">تصفيف الشعر</div>
+</section>
+
+<section id="booking" class="card">
+ <h2>احجز موعدك</h2>
+ <form id="bookingForm">
+ <label>الاسم</label>
+ <input id="name" required placeholder="اكتب اسمك">
+
+ <label>رقم الهاتف</label>
+ <input id="phone" type="tel" required placeholder="05 أو 06 أو 07">
+
+ <label>الخدمة</label>
+ <select id="service">
+ <option>حلاقة الشعر</option>
+ <option>حلاقة اللحية</option>
+ <option>الشعر واللحية</option>
+ <option>تصفيف الشعر</option>
+ </select>
+
+ <label>تاريخ الحلاقة</label>
+ <input id="date" type="date" required>
+
+ <label>الساعة</label>
+ <input id="time" type="time" required>
+
+ <button type="submit">إرسال طلب الحجز</button>
+ </form>
+ <p id="message"></p>
+</section>
+
+<section id="rewards" class="card">
+ <h2>نقاط الولاء</h2>
+ <div class="points">⭐ اجمع النقاط واربح</div>
+ <p>احصل على مكافآت عند إتمام حجوزاتك.</p>
+</section>
+</main>
+
+<footer>
+ KN BARBER © 2026
+</footer>
+
+<script>
+document.getElementById("bookingForm")
+.addEventListener("submit",function(e){
+ e.preventDefault();
+ document.getElementById("message").textContent =
+ "هذه نسخة تجريبية. نظام إرسال الحجوزات سنربطه لاحقاً.";
+});
+</script>
+
+</body>
+</html>
