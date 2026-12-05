@@ -124,5 +124,14 @@ document.getElementById("bookingForm")
 });
 </script>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+const SUPABASE_URL = "sb_publishable_LTmH3jnN3VJR7Pu-dXFkZQ__4lfqXGT";
+const SUPABASE_KEY = "https://xjdsynujhqmnglgpzzxj.supabase.co/rest/v1/";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+</script>
 </body>
 </html>
