@@ -267,7 +267,7 @@ async function updateBooking(id, status) {
     .eq("id", id);
 
   if (error) {
-    alert("تعذر تحديث الحجز.");
+    alert("خطأ التحديث: " + error.message);
     console.error(error);
     return;
   }
