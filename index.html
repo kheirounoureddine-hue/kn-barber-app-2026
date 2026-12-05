@@ -86,12 +86,13 @@ footer{text-align:center;padding:25px;color:#aaa}
  <input id="phone" type="tel" required placeholder="05 أو 06 أو 07">
 
  <label>الخدمة</label>
- <select id="service">
- <option>حلاقة الشعر</option>
- <option>حلاقة اللحية</option>
- <option>الشعر واللحية</option>
- <option>تصفيف الشعر</option>
- </select>
+<select id="service" required>
+  <option value="">اختر الخدمة</option>
+  <option value="adf6aac1-55ec-4935-8d89-cb86aa8c6efe">حلاقة الشعر</option>
+  <option value="639bf7c3-7a0d-4ae0-a5d5-37710cf4d407">حلاقة اللحية</option>
+  <option value="ba9c1f51-8688-4927-abda-36e8e3ae76d3">الشعر واللحية</option>
+  <option value="1ff2bb44-18e5-42f0-aec4-19105c4c24ff">تصفيف الشعر</option>
+</select>
 
  <label>تاريخ الحلاقة</label>
  <input id="date" type="date" required>
@@ -116,22 +117,50 @@ footer{text-align:center;padding:25px;color:#aaa}
 </footer>
 
 <script>
-document.getElementById("bookingForm")
-.addEventListener("submit",function(e){
- e.preventDefault();
- document.getElementById("message").textContent =
- "هذه نسخة تجريبية. نظام إرسال الحجوزات سنربطه لاحقاً.";
-});
+.
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
-const SUPABASE_URL = "sb_publishable_LTmH3jnN3VJR7Pu-dXFkZQ__4lfqXGT";
-const SUPABASE_KEY = "https://xjdsynujhqmnglgpzzxj.supabase.co/rest/v1/";
+const SUPABASE_URL = "https://xjdsynujhqmnglgpzzxj.supabase/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_LTmH3jnN3VJR7Pu-dXFkZQ__4lfqXGT";
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
+ document.getElementById("bookingForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const button = this.querySelector('button[type="submit"]');
+  const message = document.getElementById("message");
+
+  button.disabled = true;
+  message.textContent = "جاري إرسال الحجز...";
+
+  const booking = {
+    customer_name: document.getElementById("name").value.trim(),
+    phone: document.getElementById("phone").value.trim(),
+    service_id: document.getElementById("service").value,
+    booking_date: document.getElementById("date").value,
+    booking_time: document.getElementById("time").value,
+    status: "pending"
+  };
+
+  const { error } = await supabaseClient
+    .from("bookings")
+    .insert([booking]);
+
+  button.disabled = false;
+
+  if (error) {
+    message.textContent = "تعذر إرسال الحجز. تحقق من البيانات وحاول مجدداً.";
+    console.error(error);
+    return;
+  }
+
+  message.textContent = "تم إرسال طلب الحجز بنجاح! بانتظار التأكيد.";
+  this.reset();
+});
 </script>
 </body>
 </html>
