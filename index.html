@@ -206,7 +206,7 @@ async function loadBookings() {
     .order("created_at", { ascending: false });
 
   if (error) {
-    bookingsList.textContent = "الخطأ: " + error.message;";
+    bookingsList.textContent = "الخطأ: " + error.message;
     console.error(error);
     return;
   }
