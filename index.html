@@ -153,7 +153,7 @@ const supabaseClient = window.supabase.createClient(
   button.disabled = false;
 
   if (error) {
-    message.textContent = "تعذر إرسال الحجز. تحقق من البيانات وحاول مجدداً.";
+    message.textContent = "الخطأ: " + error.message;
     console.error(error);
     return;
   }
