@@ -170,28 +170,111 @@ const supabaseClient = window.supabase.createClient(
   <p id="adminMessage"></p>
   <div id="bookingsList"></div>
  </section>
- <script>
-document.getElementById("adminLogin").addEventListener("submit", async function(e) {
+
+<script>
+const adminLogin = document.getElementById("adminLogin");
+const adminMessage = document.getElementById("adminMessage");
+const bookingsList = document.getElementById("bookingsList");
+
+adminLogin.addEventListener("submit", async function(e) {
   e.preventDefault();
 
-  const email = document.getElementById("adminEmail").value;
-  const password = document.getElementById("adminPassword").value;
-  const message = document.getElementById("adminMessage");
+  adminMessage.textContent = "جاري تسجيل الدخول...";
 
-  message.textContent = "جاري تسجيل الدخول...";
-
-  const { data, error } = await supabaseClient.auth.signInWithPassword({
-    email: email,
-    password: password
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email: document.getElementById("adminEmail").value,
+    password: document.getElementById("adminPassword").value
   });
 
   if (error) {
-    message.textContent = "فشل تسجيل الدخول. تحقق من البريد وكلمة المرور.";
+    adminMessage.textContent = "فشل تسجيل الدخول. تحقق من البيانات.";
     return;
   }
 
-  message.textContent = "تم تسجيل الدخول بنجاح!";
+  adminMessage.textContent = "تم تسجيل الدخول بنجاح!";
+  adminLogin.style.display = "none";
+
+  loadBookings();
 });
- </script>
+
+async function loadBookings() {
+  bookingsList.textContent = "جاري تحميل الحجوزات...";
+
+  const { data, error } = await supabaseClient
+    .from("bookings")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    bookingsList.textContent = "تعذر تحميل الحجوزات.";
+    console.error(error);
+    return;
+  }
+
+  bookingsList.replaceChildren();
+
+  if (!data.length) {
+    bookingsList.textContent = "لا توجد حجوزات حالياً.";
+    return;
+  }
+
+  data.forEach(booking => {
+    const card = document.createElement("div");
+    card.style.cssText =
+      "border:1px solid #b99a45;padding:15px;margin:12px 0;border-radius:10px;color:inherit;";
+
+    const details = [
+      "الزبون: " + booking.customer_name,
+      "الهاتف: " + booking.phone,
+      "الخدمة: " + booking.service_id,
+      "التاريخ: " + booking.booking_date,
+      "الوقت: " + booking.booking_time,
+      "الحالة: " + booking.status
+    ];
+
+    details.forEach(item => {
+      const p = document.createElement("p");
+      p.textContent = item;
+      card.appendChild(p);
+    });
+
+    const actions = [
+      ["قبول", "accepted"],
+      ["رفض", "rejected"],
+      ["مكتمل", "completed"]
+    ];
+
+    actions.forEach(([label, status]) => {
+      const button = document.createElement("button");
+      button.textContent = label;
+      button.style.margin = "5px";
+
+      button.addEventListener("click", () => {
+        updateBooking(booking.id, status);
+      });
+
+      card.appendChild(button);
+    });
+
+    bookingsList.appendChild(card);
+  });
+}
+
+async function updateBooking(id, status) {
+  const { error } = await supabaseClient
+    .from("bookings")
+    .update({ status: status })
+    .eq("id", id);
+
+  if (error) {
+    alert("تعذر تحديث الحجز.");
+    console.error(error);
+    return;
+  }
+
+  alert("تم تحديث حالة الحجز بنجاح.");
+  loadBookings();
+}
+</script>
 </body>
 </html>
