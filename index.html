@@ -239,10 +239,10 @@ async function loadBookings() {
     });
 
     const actions = [
-      ["قبول", "accepted"],
-      ["رفض", "rejected"],
-      ["مكتمل", "completed"]
-    ];
+  ["قبول", "confirmed"],
+  ["رفض", "cancelled"],
+  ["مكتمل", "completed"]
+];
 
     actions.forEach(([label, status]) => {
       const button = document.createElement("button");
