@@ -226,7 +226,12 @@ async function loadBookings() {
     const details = [
       "الزبون: " + booking.customer_name,
       "الهاتف: " + booking.phone,
-      "الخدمة: " + booking.service_id,
+      "الخدمة: " + ({
+  "1ff2bb44-18e5-42f0-aec4-19105c4c24ff": "تصفيف الشعر",
+  "639bf7c3-7a0d-4ae0-a5d5-37710cf4d407": "حلاقة اللحية",
+  "adf6aac1-55ec-4935-8d89-cb86aa8c6efe": "حلاقة الشعر",
+  "ba9c1f51-8688-4927-abda-36e8e3ae76d3": "الشعر واللحية"
+}[booking.service_id] || "غير معروف"),
       "التاريخ: " + booking.booking_date,
       "الوقت: " + booking.booking_time,
       "الحالة: " + booking.status
