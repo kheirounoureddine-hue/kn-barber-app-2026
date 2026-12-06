@@ -168,6 +168,21 @@ const supabaseClient = window.supabase.createClient(
   </form>
 
   <p id="adminMessage"></p>
+  <div id="couponAdmin" style="margin:20px 0;padding:15px;border:1px solid #c9a227;border-radius:10px;">
+  <h3>🎁 مكافآت الزبائن</h3>
+
+  <input
+    type="tel"
+    id="couponPhone"
+    placeholder="رقم هاتف الزبون"
+  >
+
+  <button onclick="issueCoupon()">
+    إصدار كود حلاقة مجانية
+  </button>
+
+  <p id="couponMessage"></p>
+  </div>
   <div id="bookingsList"></div>
  </section>
 
