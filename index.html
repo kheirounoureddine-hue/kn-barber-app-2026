@@ -103,6 +103,21 @@ footer{text-align:center;padding:25px;color:#aaa}
  <button type="submit">إرسال طلب الحجز</button>
  </form>
  <p id="message"></p>
+ <hr style="border-color:#c9a227;margin:15px 0;">
+
+<h3>🎟️ استعمال كود المكافأة</h3>
+
+<input
+  type="text"
+  id="redeemCode"
+  placeholder="أدخل كود الحلاقة المجانية"
+>
+
+<button onclick="redeemCoupon()">
+  تأكيد استعمال الكود
+</button>
+
+<p id="redeemMessage"></p>
 </section>
 
 <section id="rewards" class="card">
@@ -317,6 +332,29 @@ async function updateBooking(id, status) {
   }
 
   message.textContent = "كود الحلاقة المجانية: " + data;
+ }
+ async function redeemCoupon() {
+  const code = document.getElementById("redeemCode").value.trim();
+  const msg = document.getElementById("redeemMessage");
+
+  if (!code) {
+    msg.textContent = "أدخل الكود";
+    return;
+  }
+
+  msg.textContent = "جارٍ التحقق...";
+
+  const { data, error } = await supabaseClient.rpc(
+    "redeem_reward_coupon",
+    { p_code: code }
+  );
+
+  if (error) {
+    msg.textContent = "فشل: " + error.message;
+    return;
+  }
+
+  msg.textContent = "تم استعمال الكود وخصم 100 نقطة بنجاح!";
  }
 </script>
 </body>
