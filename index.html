@@ -103,6 +103,10 @@ footer{text-align:center;padding:25px;color:#aaa}
  <button type="submit">إرسال طلب الحجز</button>
  </form>
  <p id="message"></p>
+ <h3>رصيد نقاط الزبون</h3>
+<input id="pointsPhone" placeholder="رقم الهاتف">
+<button onclick="checkPoints()">عرض الرصيد</button>
+<p id="pointsResult"></p>
  <hr style="border-color:#c9a227;margin:15px 0;">
 
 <h3>🎟️ استعمال كود المكافأة</h3>
@@ -355,6 +359,24 @@ async function updateBooking(id, status) {
   }
 
   msg.textContent = "تم استعمال الكود وخصم 100 نقطة بنجاح!";
+ }
+ async function checkPoints() {
+  const phone = document.getElementById("pointsPhone").value.trim();
+  const result = document.getElementById("pointsResult");
+
+  const { data, error } = await supabaseClient
+    .from("rewards")
+    .select("points")
+    .eq("phone", phone)
+    .maybeSingle();
+
+  if (error) {
+    result.textContent = "حدث خطأ";
+  } else {
+    result.textContent = data
+      ? "رصيد الزبون: " + data.points + " نقطة"
+      : "لا يوجد رصيد لهذا الرقم";
+  }
  }
 </script>
 </body>
