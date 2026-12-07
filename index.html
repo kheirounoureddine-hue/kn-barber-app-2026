@@ -295,6 +295,29 @@ async function updateBooking(id, status) {
   alert("تم تحديث حالة الحجز بنجاح.");
   loadBookings();
 }
+ async function issueCoupon() {
+  const phone = document.getElementById("couponPhone").value.trim();
+  const message = document.getElementById("couponMessage");
+
+  if (!phone) {
+    message.textContent = "أدخل رقم هاتف الزبون";
+    return;
+  }
+
+  message.textContent = "جارٍ إصدار الكود...";
+
+  const { data, error } = await supabaseClient.rpc(
+    "issue_reward_coupon",
+    { p_phone: phone }
+  );
+
+  if (error) {
+    message.textContent = "خطأ: " + error.message;
+    return;
+  }
+
+  message.textContent = "كود الحلاقة المجانية: " + data;
+ }
 </script>
 </body>
 </html>
