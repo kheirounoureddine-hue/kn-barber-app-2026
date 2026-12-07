@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<meta name="description" content="احجز موعدك في KN BARBER واجمع نقاط الولاء">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>KN BARBER</title>
+<style>
+:root{--gold:#d5b15b;--bg:#101010;--panel:#1c1c1c;--muted:#bdbdbd;--line:#393939}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:#fff;font-family:Arial,Tahoma,sans-serif;line-height:1.7}
+header{text-align:center;padding:30px 15px 24px;background:#181818;border-bottom:1px solid var(--gold)}
+.logo{font-size:52px;font-weight:900;color:var(--gold);letter-spacing:2px;line-height:1.1}
+header h1{margin:8px 0 0;font-size:25px}
+header p{margin:5px 0;color:var(--muted)}
+nav{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;padding:14px 10px;background:#151515;position:sticky;top:0;z-index:5;border-bottom:1px solid #292929}
+a{color:var(--gold);text-decoration:none}
+nav a{font-weight:bold}
+main{max-width:760px;margin:auto;padding:18px}
+.card{background:var(--panel);padding:19px;border:1px solid var(--line);border-radius:14px;margin:0 0 17px;scroll-margin-top:75px}
+h2,h3{color:var(--gold);margin-top:0}
+.service{display:flex;justify-content:space-between;gap:12px;padding:10px 2px;border-bottom:1px solid #383838}
+.service:last-child{border:0}\n.service strong{font-weight:800;font-size:18px}
+.price{color:var(--gold);font-weight:bold;white-space:nowrap}
+label{display:block;margin-top:8px;color:#eee}
+input,select{width:100%;padding:13px;margin:5px 0 12px;background:#2b2b2b;color:#fff;border:1px solid #555;border-radius:8px;font-size:16px}
+button,.button-link{display:inline-block;width:100%;padding:13px 15px;background:var(--gold);color:#111;border:0;border-radius:8px;font-weight:bold;font-size:16px;cursor:pointer;text-align:center}
+button:disabled{opacity:.55;cursor:not-allowed}
+.secondary{background:#333;color:#fff;border:1px solid #666}
+.danger{background:#743333;color:#fff}
+.message{min-height:24px;color:var(--gold);overflow-wrap:anywhere}
+.points{font-size:23px;color:var(--gold);font-weight:bold}
+.small{font-size:13px;color:var(--muted)}
+.info-line{padding:4px 0}
+.hidden{display:none!important}
+.booking-card{border:1px solid #8d7138;border-radius:10px;padding:14px;margin:12px 0}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
+.actions button{font-size:14px;padding:10px}
+.admin-tools{border-top:1px solid #555;margin-top:18px;padding-top:18px}
+footer{text-align:center;padding:24px;color:#aaa}
+@media(max-width:480px){main{padding:12px}.card{padding:15px}nav{gap:12px;font-size:14px}.actions{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">KN</div>
+  <h1>KN BARBER</h1>
+  <p>أناقتك تبدأ من هنا</p>
+</header>
+<nav>
+  <a href="#home">الرئيسية</a><a href="#services">الخدمات والأسعار</a>
+  <a href="#booking">الحجز</a><a href="#rewards">النقاط</a><a href="#contact">اتصل بنا</a>
+  <a href="#admin">الإدارة</a>
+</nav>
+
+<main>
+<section id="home" class="card">
+  <h2>مرحباً بك في KN BARBER</h2>
+  <p>احجز موعد حلاقتك بسهولة، وانتظر تأكيد الحجز من الإدارة.</p>
+  <div class="info-line">📍 أولاد إبراهيم، تيمي، أدرار، الجزائر</div>
+  <div class="info-line" id="seasonHoursHome">🕒 أوقات العمل حسب الموسم: شتاءً 08:00–13:00 و16:00–23:00، صيفاً 08:00–12:00 و17:00–01:00</div>
+  <div class="info-line">📅 يوم الثلاثاء عطلة</div>
+  <div class="info-line"><strong>الأيتام مجاناً</strong></div>
+</section>
+
+<section id="services" class="card">
+  <h2>خدماتنا وأسعارنا</h2>
+  <div class="service"><strong>حلاقة الشعر</strong></div>
+  <div class="service"><strong>حلاقة اللحية</strong></div>
+  <div class="service"><strong>الشعر واللحية</strong></div>
+  <div class="service"><strong>تصفيف الشعر</strong></div>
+  <p class="info-line"><strong>الأيتام مجاناً</strong></p>
+</section>
+
+<section id="booking" class="card">
+  <h2>احجز موعدك</h2>
+  <form id="bookingForm">
+    <label for="name">الاسم</label><input id="name" autocomplete="name" required maxlength="80" placeholder="اكتب اسمك">
+    <label for="phone">رقم الهاتف</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="0672452275">
+    <label for="service">الخدمة</label>
+    <select id="service" required>
+      <option value="">اختر الخدمة</option>
+      <option value="adf6aac1-55ec-4935-8d89-cb86aa8c6efe">حلاقة الشعر</option>
+      <option value="639bf7c3-7a0d-4ae0-a5d5-37710cf4d407">حلاقة اللحية</option>
+      <option value="ba9c1f51-8688-4927-abda-36e8e3ae76d3">الشعر واللحية</option>
+      <option value="1ff2bb44-18e5-42f0-aec4-19105c4c24ff">تصفيف الشعر</option>
+    </select>
+    <label for="date">تاريخ الحلاقة</label><input id="date" type="date" required>
+    <label for="time">الساعة</label><select id="time" required><option value="">اختر وقت الحجز</option></select>
+    <button id="bookingSubmit" type="submit">إرسال طلب الحجز</button>
+  </form>
+  <p id="message" class="message" role="status"></p>
+  <p id="bookingHoursHint" class="small">أوقات العمل: الشتاء من 08:00 إلى 13:00 ومن 16:00 إلى 23:00، والصيف من 08:00 إلى 12:00 ومن 17:00 إلى 01:00. الثلاثاء عطلة. الحجز لا يصبح مؤكداً إلا بعد موافقة الحلاق.</p>
+</section>
+
+<section id="rewards" class="card">
+  <h2>⭐ نقاط الولاء</h2>
+  <div class="points">25 نقطة عن كل حجز مكتمل</div>
+  <p>عند جمع 100 نقطة يمكنك طلب كود حلاقة الشعر واللحية مجاناً.</p>
+  <p class="small">الكود قابل للتحويل لشخص آخر، ويُستعمل مرة واحدة. تُخصم النقاط عند استعمال الكود وليس عند إصداره.</p>
+</section>
+
+<section id="contact" class="card">
+  <h2>اتصل بنا</h2>
+  <div class="info-line">📍 أولاد إبراهيم، تيمي، أدرار، الجزائر</div>
+  <div class="info-line">📞 0672452275</div>
+  <a class="button-link" href="https://wa.me/213672452275" target="_blank" rel="noopener">التواصل عبر واتساب / طلب إلغاء الحجز</a>
+  <p class="small">لإلغاء الحجز، أرسل رسالة واتساب تتضمن اسمك ورقم هاتفك وتاريخ ووقت الموعد. الإلغاء يتم بعد تأكيد الإدارة.</p>
+</section>
+
+<section id="admin" class="card">
+  <h2>لوحة إدارة KN BARBER</h2>
+  <form id="adminLogin">
+    <label for="adminEmail">البريد الإلكتروني للمسؤول</label>
+    <input id="adminEmail" type="email" autocomplete="username" required placeholder="البريد الإلكتروني">
+    <label for="adminPassword">كلمة المرور</label>
+    <input id="adminPassword" type="password" autocomplete="current-password" required placeholder="كلمة المرور">
+    <button type="submit">تسجيل الدخول</button>
+  </form>
+  <p id="adminMessage" class="message" role="status"></p>
+  <div id="adminPanel" class="hidden">
+    <button id="logoutButton" type="button" class="secondary">تسجيل الخروج</button>
+    <div class="admin-tools">
+      <h3>إدارة الحجوزات</h3>
+      <button id="refreshBookings" type="button" class="secondary">تحديث الحجوزات</button>
+      <div id="bookingsList"></div>
+    </div>
+    <div class="admin-tools">
+      <h3>رصيد نقاط الزبون</h3>
+      <input id="pointsPhone" type="tel" placeholder="رقم هاتف الزبون">
+      <button id="checkPointsButton" type="button">عرض الرصيد</button>
+      <p id="pointsResult" class="message"></p>
+    </div>
+    <div class="admin-tools">
+      <h3>🎁 إصدار كود المكافأة</h3>
+      <input id="couponPhone" type="tel" placeholder="رقم هاتف الزبون">
+      <button id="issueCouponButton" type="button">إصدار كود حلاقة مجانية (100 نقطة)</button>
+      <p id="couponMessage" class="message"></p>
+    </div>
+    <div class="admin-tools">
+      <h3>🎟️ استعمال كود المكافأة</h3>
+      <input id="redeemCode" type="text" autocapitalize="characters" placeholder="أدخل كود المكافأة">
+      <button id="redeemCouponButton" type="button">تأكيد استعمال الكود</button>
+      <p id="redeemMessage" class="message"></p>
+    </div>
+  </div>
+</section>
+</main>
+<footer>KN BARBER © 2026</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+"use strict";
+const SUPABASE_URL = "https://xjdsynujhqmnglgpzzxj.supabase.co";
+const SUPABASE_KEY = "sb_publishable_LTmH3jnN3VJR7Pu-dXFkZQ__4lfqXGT";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const SERVICE_NAMES = {
+  "1ff2bb44-18e5-42f0-aec4-19105c4c24ff":"تصفيف الشعر",
+  "639bf7c3-7a0d-4ae0-a5d5-37710cf4d407":"حلاقة اللحية",
+  "adf6aac1-55ec-4935-8d89-cb86aa8c6efe":"حلاقة الشعر",
+  "ba9c1f51-8688-4927-abda-36e8e3ae76d3":"الشعر واللحية"
+};
+const $ = id => document.getElementById(id);
+const dateInput = $("date");
+const timeSelect = $("time");
+function buildTimeSlots(){
+  timeSelect.innerHTML = '<option value="">اختر وقت الحجز</option>';
+  const slots=[];
+  for(let t=8*60;t<13*60;t+=15) slots.push(t);
+  for(let t=16*60;t<=23*60;t+=15) slots.push(t);
+  slots.forEach(total=>{
+    const h=String(Math.floor(total/60)).padStart(2,"0");
+    const m=String(total%60).padStart(2,"0");
+    const option=document.createElement("option");
+    option.value=`${h}:${m}`;
+    option.textContent=`${h}:${m}`;
+    timeSelect.appendChild(option);
+  });
+}
+buildTimeSlots();
+dateInput.min = new Date(Date.now() - new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+
+function getSeason(dateValue){
+  const month = Number((dateValue || "").slice(5,7));
+  // الشتاء من نوفمبر إلى أفريل، والصيف من ماي إلى أكتوبر
+  return (month >= 11 || month <= 4) ? "winter" : "summer";
+}
+function getSeasonHours(dateValue){
+  return getSeason(dateValue) === "winter"
+    ? {label:"شتاءً", ranges:"08:00–13:00 و16:00–23:00", valid: mins => (mins >= 8*60 && mins < 13*60) || (mins >= 16*60 && mins <= 23*60)}
+    : {label:"صيفاً", ranges:"08:00–12:00 و17:00–01:00", valid: mins => (mins >= 8*60 && mins < 12*60) || (mins >= 17*60 && mins <= 23*60+59 || mins >= 0 && mins <= 60)};
+}
+function validateAppointment(dateValue,timeValue){
+  if(!dateValue || !timeValue) return "اختر التاريخ والساعة.";
+  const date = new Date(dateValue + "T12:00:00");
+  if(Number.isNaN(date.getTime())) return "التاريخ غير صحيح.";
+  if(date.getDay() === 2) return "يوم الثلاثاء عطلة، اختر يوماً آخر.";
+  if(dateValue < dateInput.min) return "لا يمكن الحجز في تاريخ مضى.";
+  const [h,m] = timeValue.split(":").map(Number);
+  const mins = h*60+m;
+  const hours = getSeasonHours(dateValue);
+  if(!hours.valid(mins)) return "وقت العمل لهذا التاريخ: " + hours.ranges;
+  return "";
+}
+function updateSeasonHoursHint(){
+  const dateValue = dateInput.value;
+  const hint = $("bookingHoursHint");
+  if(!hint) return;
+  if(!dateValue){
+    hint.textContent = "شتاءً (نوفمبر–أفريل): 08:00–13:00 و16:00–23:00. صيفاً (ماي–أكتوبر): 08:00–12:00 و17:00–01:00. الثلاثاء عطلة.";
+    return;
+  }
+  const hours = getSeasonHours(dateValue);
+  hint.textContent = "أوقات العمل " + hours.label + ": " + hours.ranges + ". الثلاثاء عطلة. الحجز لا يصبح مؤكداً إلا بعد موافقة الحلاق.";
+}
+dateInput.addEventListener("change", updateSeasonHoursHint);
+updateSeasonHoursHint();
+
+$("bookingForm").addEventListener("submit", async function(e){
+  e.preventDefault();
+  const button = $("bookingSubmit"), msg = $("message");
+  const validation = validateAppointment(dateInput.value,$("time").value);
+  if(validation){msg.textContent=validation;return;}
+  const phone = $("phone").value.trim();
+  if(!/^(05|06|07)[0-9]{8}$/.test(phone.replace(/\s+/g,""))){
+    msg.textContent="أدخل رقم هاتف جزائري صحيحاً من 10 أرقام.";return;
+  }
+  button.disabled=true; msg.textContent="جارٍ إرسال طلب الحجز...";
+  const booking = {
+    customer_name:$("name").value.trim(),
+    phone:phone.replace(/\s+/g,""),
+    service_id:$("service").value,
+    booking_date:dateInput.value,
+    booking_time:$("time").value,
+    status:"pending"
+  };
+  const {error} = await supabaseClient.from("bookings").insert([booking]);
+  button.disabled=false;
+  if(error){msg.textContent="تعذر إرسال الحجز: "+error.message;console.error(error);return;}
+  msg.textContent="تم إرسال طلب الحجز بنجاح. انتظر تأكيد الإدارة.";
+  this.reset();
+  dateInput.min = new Date(Date.now() - new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+});
+
+const loginForm=$("adminLogin"), adminPanel=$("adminPanel"), adminMessage=$("adminMessage"), bookingsList=$("bookingsList");
+function showAdmin(isAdmin){
+  adminPanel.classList.toggle("hidden",!isAdmin);
+  loginForm.classList.toggle("hidden",isAdmin);
+}
+async function checkAdminSession(){
+  const {data:{session}} = await supabaseClient.auth.getSession();
+  showAdmin(!!session);
+  if(session) await loadBookings();
+}
+loginForm.addEventListener("submit",async e=>{
+  e.preventDefault();adminMessage.textContent="جارٍ تسجيل الدخول...";
+  const {error}=await supabaseClient.auth.signInWithPassword({
+    email:$("adminEmail").value.trim(),password:$("adminPassword").value
+  });
+  if(error){adminMessage.textContent="فشل تسجيل الدخول. تحقق من البريد وكلمة المرور.";return;}
+  $("adminPassword").value="";
+  adminMessage.textContent="تم تسجيل الدخول.";
+  showAdmin(true);await loadBookings();
+});
+$("logoutButton").addEventListener("click",async()=>{
+  const {error}=await supabaseClient.auth.signOut();
+  if(error){adminMessage.textContent="تعذر تسجيل الخروج: "+error.message;return;}
+  showAdmin(false);bookingsList.replaceChildren();adminMessage.textContent="تم تسجيل الخروج.";
+});
+$("refreshBookings").addEventListener("click",loadBookings);
+
+async function loadBookings(){
+  bookingsList.textContent="جارٍ تحميل الحجوزات...";
+  const {data,error}=await supabaseClient.from("bookings").select("*").order("created_at",{ascending:false});
+  if(error){bookingsList.textContent="تعذر تحميل الحجوزات: "+error.message;return;}
+  bookingsList.replaceChildren();
+  if(!data || !data.length){bookingsList.textContent="لا توجد حجوزات حالياً.";return;}
+  data.forEach(booking=>{
+    const card=document.createElement("div");card.className="booking-card";
+    const lines=[
+      "الزبون: "+booking.customer_name,
+      "الهاتف: "+booking.phone,
+      "الخدمة: "+(SERVICE_NAMES[booking.service_id]||"غير معروفة"),
+      "التاريخ: "+booking.booking_date,
+      "الوقت: "+String(booking.booking_time).slice(0,5),
+      "الحالة: "+({pending:"قيد الانتظار",confirmed:"مؤكد",completed:"مكتمل",cancelled:"ملغى"}[booking.status] || booking.status)
+    ];
+    lines.forEach(line=>{const p=document.createElement("p");p.textContent=line;card.appendChild(p);});
+    const actions=document.createElement("div");actions.className="actions";
+    [["تأكيد","confirmed"],["إلغاء","cancelled"],["مكتمل","completed"]].forEach(([label,status])=>{
+      const b=document.createElement("button");b.type="button";b.textContent=label;
+      b.disabled=booking.status===status || booking.status==="completed" || booking.status==="cancelled";
+      if(status==="cancelled")b.className="danger";
+      b.addEventListener("click",()=>updateBooking(booking.id,status));
+      actions.appendChild(b);
+    });
+    card.appendChild(actions);bookingsList.appendChild(card);
+  });
+}
+async function updateBooking(id,status){
+  if(!confirm("هل تريد تغيير حالة الحجز؟"))return;
+  const {error}=await supabaseClient.from("bookings").update({status}).eq("id",id);
+  if(error){alert("تعذر تحديث الحجز: "+error.message);return;}
+  await loadBookings();
+}
+$("checkPointsButton").addEventListener("click",async()=>{
+  const phone=$("pointsPhone").value.trim(),result=$("pointsResult");
+  if(!phone){result.textContent="أدخل رقم الهاتف.";return;}
+  result.textContent="جارٍ البحث...";
+  const {data,error}=await supabaseClient.from("rewards").select("points").eq("phone",phone).maybeSingle();
+  if(error){result.textContent="تعذر قراءة الرصيد: "+error.message;return;}
+  result.textContent=data?"رصيد الزبون: "+data.points+" نقطة":"لا يوجد رصيد لهذا الرقم.";
+});
+$("issueCouponButton").addEventListener("click",async()=>{
+  const phone=$("couponPhone").value.trim(),msg=$("couponMessage");
+  if(!phone){msg.textContent="أدخل رقم هاتف الزبون.";return;}
+  msg.textContent="جارٍ إصدار الكود...";
+  const {data,error}=await supabaseClient.rpc("issue_reward_coupon",{p_phone:phone});
+  if(error){msg.textContent="تعذر إصدار الكود: "+error.message;return;}
+  msg.textContent="كود الحلاقة المجانية: "+data+" — لا تخصم النقاط إلا عند استعماله.";
+});
+$("redeemCouponButton").addEventListener("click",async()=>{
+  const code=$("redeemCode").value.trim().toUpperCase(),msg=$("redeemMessage");
+  if(!code){msg.textContent="أدخل الكود.";return;}
+  if(!confirm("تأكيد استعمال الكود وخصم 100 نقطة؟"))return;
+  msg.textContent="جارٍ التحقق من الكود...";
+  const {data,error}=await supabaseClient.rpc("redeem_reward_coupon",{p_code:code});
+  if(error){msg.textContent="فشل استعمال الكود: "+error.message;return;}
+  msg.textContent=data || "تم استعمال الكود بنجاح وخصم 100 نقطة.";
+  $("redeemCode").value="";
+});
+checkAdminSession();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.warn("SW:",err)));}
+</script>
+</body>
+</html>
